@@ -1,9 +1,9 @@
 import System.Process (system)
 
-somar_elementos_lista :: [Integer] -> Integer -> Integer
-somar_elementos_lista n acc 
+somarElementosLista :: [Integer] -> Integer -> Integer
+somarElementosLista n acc 
     | n == [] = acc + 0
-    |otherwise = somar_elementos_lista (tail n) (acc + head n)
+    |otherwise = somarElementosLista (tail n) (acc + head n)
 
 lista = [1,2,3,4,5]
 
@@ -16,7 +16,7 @@ main = do
     print lista
 
     putStrLn "Soma:"
-    print(somar_elementos_lista lista 0)
+    print(somarElementosLista lista 0)
 
 clear :: IO ()
 clear = system "cls || clear" >> return ()
